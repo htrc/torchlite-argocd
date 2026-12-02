@@ -14,7 +14,7 @@ jobs:
     name: Set ${{ github.event.client_payload.repository }} deployment image
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Update image version
       if: github.event.client_payload.environment != ''
       uses: mikefarah/yq@v4.45.1
