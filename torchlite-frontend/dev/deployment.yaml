@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: torchlite-frontend-dev
-          image: ghcr.io/htrc/torchlite-frontend:dependabot-github_actions-docker-login-action-4.8.0-855aceb
+          image: ghcr.io/htrc/torchlite-frontend:idp-update-efb8eaa
           ports:
             - containerPort: 3000
           env:
