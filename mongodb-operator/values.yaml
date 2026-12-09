@@ -1,8 +1,36 @@
+# Sole Dashboard MongoDB reconciler after #71 (dev/stage/prod). Do not install a
+# second Community Operator in torchlite-prod; keep torchlite-mongodb-operator-prod/
+# only as a rollback bundle.
 operator:
   watchNamespace: '*'
+  version: 0.9.0
+
+# Pin helper images to the Oct 2025 known-good set (match stage/prod pods).
+agent:
+  name: mongodb-agent
+  version: 107.0.0.8465-1
+
+versionUpgradeHook:
+  name: mongodb-kubernetes-operator-version-upgrade-post-start-hook
+  version: 1.0.8
+
+readinessProbe:
+  name: mongodb-kubernetes-readinessprobe
+  version: 1.0.17
+
+mongodb:
+  name: mongo
+  repo: docker.io
+
+registry:
+  agent: quay.io/mongodb
+  versionUpgradeHook: quay.io/mongodb
+  readinessProbe: quay.io/mongodb
+  operator: quay.io/mongodb
+  pullPolicy: Always
 
 # The MongoDBCommunity CRD in the cluster is newer (controller-gen v0.15.0) than the one
-# bundled in chart 0.9.0 (v0.11.3), because it was overwritten by the operator installed
-# manually in torchlite-prod. Do not let ArgoCD manage (and downgrade) it.
+# bundled in chart 0.9.0 (v0.11.3), from the historical torchlite-prod operator install.
+# Do not let ArgoCD manage (and downgrade) it.
 community-operator-crds:
   enabled: false
