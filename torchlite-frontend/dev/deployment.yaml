@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: torchlite-frontend-dev
-          image: ghcr.io/htrc/torchlite-frontend:idp-update-efb8eaa
+          image: ghcr.io/htrc/torchlite-frontend:idp-update-a42ec67
           ports:
             - containerPort: 3000
           env:
