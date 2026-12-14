@@ -4,6 +4,8 @@ auth:
   # unset would generate new random passwords on sync and break authentication.
   existingSecret: torchlite-mongodb-sharded
 image:
+  registry: docker.io
+  repository: bitnamilegacy/mongodb-sharded
   # Keep the tag currently running in the cluster. The chart 8.0.7 default (r2) would roll all pods.
   tag: 7.0.9-debian-12-r0
 configsvr:
