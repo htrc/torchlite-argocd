@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: torchlite-frontend-dev
-          image: ghcr.io/htrc/torchlite-frontend:develop-71cd648
+          image: ghcr.io/htrc/torchlite-frontend:dependabot-npm_and_yarn-multi-9480094b2e-96a3e4d
           ports:
             - containerPort: 3000
           env:
