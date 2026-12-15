@@ -35,7 +35,7 @@ spec:
             - name: ENV
               value: dev
             - name: KEYCLOAK_REALM
-              value: https://idp.dev.htrc.indiana.edu/realms/10000102
+              value: https://bookworm-dev.htrc.illinois.edu/realms/10000102
             - name: TORCHLITE_CLIENT_ID
               valueFrom:
                 secretKeyRef:
